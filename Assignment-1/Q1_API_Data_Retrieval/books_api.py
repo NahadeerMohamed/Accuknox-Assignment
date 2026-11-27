@@ -6,7 +6,7 @@ conn = sqlite3.connect("books.db")
 cursor = conn.cursor()
 
 try:
-    # Create books table
+    
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS books (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -17,7 +17,7 @@ try:
         )
     """)
 
-    # Prevent duplicate records, including NULL publication years
+    
     cursor.execute("""
         CREATE UNIQUE INDEX IF NOT EXISTS idx_books_unique
         ON books (title, author, COALESCE(publication_year, -1))
@@ -29,7 +29,7 @@ try:
 
     api_url = "https://openlibrary.org/search.json?q=subject:fiction&fields=title,author_name,first_publish_year&limit=10"
 
-    # API request with retry mechanism
+    
     for attempt in range(3):
         try:
             response = requests.get(
@@ -55,7 +55,7 @@ try:
 
     print("Books fetched:", len(books))
 
-    # Insert books into database
+    
     for book in books:
         title = book.get("title", "Unknown")
         authors = ", ".join(book.get("author_name", ["Unknown"]))
@@ -72,7 +72,7 @@ try:
 
     print("Books inserted successfully!")
 
-    # Retrieve stored books
+    
     cursor.execute("SELECT * FROM books")
     records = cursor.fetchall()
 
