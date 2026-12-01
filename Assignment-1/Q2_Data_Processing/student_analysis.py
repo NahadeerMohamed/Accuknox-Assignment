@@ -1,7 +1,7 @@
 import requests
 import matplotlib.pyplot as plt
 
-# Public API containing student performance records
+
 API_URL = (
     "https://databasesample.com/mock/"
     "curriculum-mapping-and-alignment-tool/"
@@ -9,7 +9,7 @@ API_URL = (
 )
 
 try:
-    # Fetch student scores
+    
     response = requests.get(API_URL, timeout=30)
     response.raise_for_status()
 
@@ -18,7 +18,7 @@ try:
     if not records:
         raise ValueError("No student score records found.")
 
-    # Extract student names and scores
+    
     student_scores = {}
 
     for record in records:
@@ -28,7 +28,7 @@ try:
 
         student_scores.setdefault(name, []).append(score)
 
-    # Calculate average score for each student
+    
     student_names = list(student_scores.keys())
 
     average_scores = [
@@ -36,7 +36,7 @@ try:
         for scores in student_scores.values()
     ]
 
-    # Calculate overall average
+    
     overall_average = sum(
         float(record["score"]) for record in records
     ) / len(records)
@@ -48,7 +48,7 @@ try:
     for name, average in zip(student_names, average_scores):
         print(f"{name}: {average:.2f}")
 
-    # Generate bar chart
+    
     plt.figure(figsize=(12, 18))
 
     plt.barh(student_names, average_scores)

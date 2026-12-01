@@ -1,0 +1,5 @@
+**Difficulties Faced while implementing this project**
+
+1. Processing medical documents and converting them into meaningful chunks for accurate information retrieval was challenging.
+2. Improving retrieval quality and reducing incorrect or hallucinated responses required careful work with embeddings, ChromaDB and prompt engineering.
+3. Integrating the document-processing pipeline, vector database and LLM into a working chatbot while maintaining response quality required continuous testing and debugging.

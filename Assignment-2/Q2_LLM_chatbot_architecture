@@ -1,0 +1,15 @@
+**The key architectural components to create a chatbot based on LLM:**
+
+When developing an LLM based chatbot, I would first understand the purpose of the application and what kind of problems it needs to solve. Based on the requirements, I would decide whether a normal LLM chatbot, a RAG based chatbot or an AI agent based chatbot would be suitable.
+
+For example, if the chatbot needs to answer questions from company documents, I would prefer a RAG based approach instead of relying only on the LLM's existing knowledge.
+
+For the backend, I would use Python with FastAPI to handle user requests and connect the different components. Depending on the application, I would select an appropriate LLM such as OpenAI, Gemini or a locally hosted model using Ollama. I would also use a suitable database to manage user information and application data.
+
+In a RAG based chatbot, documents need to be processed before the chatbot can use them. First, I would collect the required documents, extract the text, clean it and split it into smaller chunks. Then I would generate embeddings and store them in a vector database such as ChromaDB.
+
+When a user asks a question, the backend receives it and converts it into an embedding. The vector database searches for relevant information using similarity search. The retrieved content is then passed to the LLM along with the user's question. The LLM uses this context to generate a relevant response, which is returned to the user.
+
+I would also consider conversation history, authentication, authorization, input validation and API security. Caching can be used to improve performance for repeated queries. Finally, I would focus on testing, logging, monitoring and deployment so that the application can work reliably.
+
+I have worked on a similar medical fitness RAG chatbot using LangChain, OpenAI Embeddings and ChromaDB, where I processed around 50 medical documents and used retrieved information to generate context-based responses.

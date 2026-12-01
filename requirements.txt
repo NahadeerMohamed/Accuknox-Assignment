@@ -1,0 +1,7 @@
+This file should contain the Python dependencies needed for Assignment 1.
+
+Based on the libraries used in your three solutions, add:
+
+```text
+requests
+matplotlib

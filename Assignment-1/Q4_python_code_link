@@ -1,0 +1,7 @@
+**Link to the most complex Python code**
+https://github.com/NahadeerMohamed/rag-knowledge-assistant/blob/main/rag_core.py
+
+**Challenges Faced**
+1. The implementation combines document retrieval, prompt construction and LLM response generation into a single workflow.
+2. Handling retrieved context, source references and response generation while keeping answers grounded in the available documents requires careful implementation.
+3. Integrating LangChain, ChromaDB and Ollama and ensuring the components work together requires debugging and testing.

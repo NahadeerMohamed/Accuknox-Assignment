@@ -1,0 +1,13 @@
+**link to the most complex database code**
+
+**Database Implementation – SQLite:**
+https://github.com/NahadeerMohamed/rag-knowledge-assistant/blob/main/db_utils.py
+
+**Challenges Faced**
+Designing the database structure and storing user intent information in JSON format requires careful data handling. Using parameterized SQL queries and managing database operations helps maintain reliable data storage.
+
+**Database Implementation – ChromaDB:**
+https://github.com/NahadeerMohamed/rag-knowledge-assistant/blob/main/ingest.py
+
+**Challenges Faced**
+Processing documents, splitting them into chunks, generating embeddings and storing them in ChromaDB requires understanding the complete vector database ingestion pipeline and Maintaining document metadata and unique chunk IDs is important for consistent storage and retrieval.
